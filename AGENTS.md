@@ -2,7 +2,7 @@
 
 ## Project
 
-This repository is the standalone **闪猫1号 / Shanmao 1 Otto camera** firmware. It was extracted from `78/xiaozhi-esp32` and only keeps the `otto-robot` board plus the shared board helpers and core application code.
+This repository contains the firmware for **闪猫1号 / Shanmao 1 Otto camera**. It focuses on the OttoRobot board plus the shared board helpers and core application code.
 
 - Target: ESP32-S3
 - Board: `main/boards/otto-robot/`
