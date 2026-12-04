@@ -1,24 +1,53 @@
-# 闪猫1号 Otto 摄像头版 · 开源固件
+<h1 align="center">闪猫1号 Otto 摄像头版</h1>
 
 <p align="center">
-  <img src="docs/images/front.webp" width="520" alt="闪猫1号 Otto 摄像头版正面">
+  <b>闪猫科技开源的 AI 桌面人形机器人硬件</b><br>
+  会听、会说、会看、会动；一台可以真正拆开、改代码、换外壳的机器人。
 </p>
 
 <p align="center">
-  <b>会听、会说、会看、会动的 AI 桌面人形机器人</b><br>
-  ESP32-S3 · 六舵机 · 1.54 英寸屏幕 · OV2640 / OV3660 / GC2145
+  <b>本仓库提供适配这套硬件的语音固件，兼容小智 AI 语音交互系统。</b>
+</p>
+
+<p align="center">
+  <img alt="MCU: ESP32-S3" src="https://img.shields.io/badge/MCU-ESP32--S3-1f6feb?style=flat-square">
+  <img alt="ESP-IDF 6.0.1+" src="https://img.shields.io/badge/ESP--IDF-6.0.1%2B-black?style=flat-square">
+  <img alt="6 servos" src="https://img.shields.io/badge/Servos-6-orange?style=flat-square">
+  <img alt="Camera" src="https://img.shields.io/badge/Camera-OV2640%20%2F%20OV3660%20%2F%20GC2145-7c3aed?style=flat-square">
+  <img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-2ea44f?style=flat-square">
+</p>
+
+<p align="center">
+  <a href="#项目介绍"><b>项目介绍</b></a> ·
+  <a href="#硬件开源"><b>硬件</b></a> ·
+  <a href="#编译与烧录"><b>编译烧录</b></a> ·
+  <a href="#二次开发"><b>二次开发</b></a>
 </p>
 
 ---
 
-## 这是什么
+## 项目介绍
 
-这是 **闪猫1号（Shanmao 1）Otto 摄像头版** 的独立开源固件仓库。
+闪猫1号是闪猫科技开源的一套 AI 桌面人形机器人硬件：六舵机、1.54 英寸屏幕、麦克风、扬声器、ESP32-S3 主控和可选摄像头，全部集成在一块小巧的身体里。
 
-代码基于 [xiaozhi-esp32](https://github.com/78/xiaozhi-esp32) 的 `otto-robot` 板级整理，**只保留 OttoRobot 板子**，移除了其他板卡，保留完整的语音、动作、屏幕、摄像头、MCP、配网和构建逻辑。
+它有两条腿、两只脚、一个会动的脖子和一张会张开的嘴巴。装上摄像头后，它能看到桌面上的东西；不装摄像头，它也能听、能说、能做动作。外壳、结构件、电子件和固件都开放，适合从零开始学 AI 硬件，也适合拿来做自己的桌面机器人。
 
-> 闪猫1号是闪猫科技推出的 AI 桌面人形机器人 DIY 套件：约 30 分钟完成组装，支持语音对话、离线唤醒、表情、六舵机动作、摄像头视觉和 MCP 扩展。  
-> 官网：[shanmaotech.cn](https://shanmaotech.cn/) · [闪猫1号详情](https://shanmaotech.cn/ottodiy/)
+这套硬件的价值不只在“拼起来能用”，而在于它把一台 AI 硬件常用的能力集中在了同一副身体上：
+
+- **语音**：麦克风 + 扬声器，支持唤醒、对话和语音反馈；
+- **视觉**：可选 OV2640 / OV3660 / GC2145，自动识别；
+- **显示与表情**：1.54 英寸屏幕，双眼睛表情和拍照预览；
+- **动作**：六舵机驱动双腿、双脚、脖子和嘴巴；
+- **计算与连接**：ESP32-S3、Wi-Fi、可充电电池；
+- **工具与扩展**：MCP 工具链，可接自己的服务端、模型和技能。
+
+### 软件：兼容小智 AI
+
+本仓库的固件适配小智 AI 语音交互系统，保留完整的语音、动作、屏幕、摄像头、MCP、配网和构建逻辑。
+
+你可以把它当成一台开箱即用的语音机器人，也可以把它当成一块 AI 硬件开发底座：改动作、换表情、调摄像头、接自己的 MCP 工具，或者从零改一套自己的交互。
+
+项目正在持续更新中。欢迎把它改成你自己的机器人。
 
 ## 产品图
 
@@ -42,7 +71,7 @@
   <sub>闪猫1号爆炸分解图</sub>
 </p>
 
-## 功能
+## 固件功能
 
 - **离线语音唤醒**：默认“你好小智”，可切换 ESP-SR 预训练唤醒词；
 - **AI 语音对话**：WebSocket 实时语音链路，支持主流大模型服务端；
@@ -53,7 +82,7 @@
 - **配网与电池**：Wi-Fi 配网、电池电量、USB/充电状态上报；
 - **硬件自适应**：保留 Otto 摄像头/无摄像头版本识别；未安装摄像头时自动跳过摄像头初始化。
 
-## 硬件
+## 硬件开源
 
 | 项目 | 规格 |
 |---|---|
@@ -89,20 +118,22 @@
 
 摄像头方向统一在 Otto 预览路径处理：默认 270°，GC2145 单独关闭板级 hmirror/vflip。若更换模组后方向仍不对，先确认是传感器翻转还是预览旋转问题，不要同时改两层。
 
-## 仓库范围
+## 仓库内容
 
-只保留以下板级代码：
+这个仓库专注于闪猫1号 Otto 摄像头版，包含：
 
 ```text
 main/boards/common/       # 板级通用接口、Wi-Fi、摄像头、电池
 main/boards/otto-robot/   # 闪猫1号 Otto 摄像头版
 ```
 
-其他板卡目录、构建变体和板卡选择链已经移除。板级选择固定为：
+板级选择固定为：
 
 ```text
 CONFIG_BOARD_TYPE_OTTO_ROBOT=y
 ```
+
+这样二次开发时不需要在大量其他板卡里找代码，路径更直接。
 
 ## 环境要求
 
